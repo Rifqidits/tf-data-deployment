@@ -1,84 +1,55 @@
 # tf-data-deployment
 
-Browser-based ML deployments using TensorFlow.js — converting trained Python/Keras models to run entirely in the browser with no backend required.
+Browser demos from Bangkit Academy, done on Coursera. They use TensorFlow.js, a
+JavaScript library that runs machine learning models in a web page.
 
-![TensorFlow.js](https://img.shields.io/badge/TensorFlow.js-2.x-FF6F00?style=flat&logo=tensorflow&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat)
+## Status
 
----
+Two demos do not run as they are. Each of those pages loads a file name that is
+not in this repo. The other demo has not been tested.
 
-## Overview
+## Demos
 
-This repository demonstrates the full pipeline from Python model training to browser-side inference with TensorFlow.js. Projects range from classic image classifiers to real-time webcam inference.
+Each demo trains its model in the browser.
 
----
+| Folder | What it does | State |
+|---|---|---|
+| [breast-cancer-classification](breast-cancer-classification/) | Learns from two data tables to tell whether a tumor is cancer. | Not tested |
+| [fashion-mnist-classifier](fashion-mnist-classifier/) | Learns pictures of clothing. You draw a shape and it names the item. | Does not run |
+| [rock-paper-scissors](rock-paper-scissors/) | Learns five hand signs from your webcam: rock, paper, scissors, lizard, Spock. | Does not run |
 
-## Repository Structure
+### Why two demos do not run
 
-```
-tf-data-deployment/
-├── breast-cancer-classification/
-│   ├── breast_cancer_classification.html  # Web app for tumor classification
-│   ├── my_model.json                      # TF.js model topology
-│   ├── my_model.weights.bin               # Model weights
-│   └── data/                              # Input feature data
-├── convert-pymodel-to-js/
-│   ├── model.json                         # Converted Keras model topology
-│   └── group1-shard*.bin                  # Sharded weight files (10 shards)
-├── fashion-mnist-classifier/
-│   ├── fashion-mnist.html                 # Browser-based MNIST classifier
-│   ├── fashion_mnist_classifier.js        # Inference logic
-│   ├── fashion-data.js                    # Embedded test samples
-│   ├── my_model.json
-│   └── my_model.weights.bin
-└── rock-paper-scissors/
-    ├── rpsls.html                         # Webcam-based RPS game
-    ├── webcam.js                          # Camera capture logic
-    ├── rock_paper_scissors.js             # Model inference + UI
-    ├── rps-dataset.js                     # Dataset samples
-    ├── my_model.json
-    └── my_model.weights.bin
-```
+| Page | File it loads | File in this repo |
+|---|---|---|
+| `fashion-mnist.html` | `C1_W2_Assignment.js` | `fashion_mnist_classifier.js` |
+| `rpsls.html` | `C1_W4_Assignment.js` | `rock_paper_scissors.js` |
 
----
+## Open the tumor demo
 
-## Projects
-
-### Breast Cancer Classification
-Logistic-regression-style model classifying tumors as malignant/benign using the Wisconsin Breast Cancer dataset. Runs entirely in the browser via TF.js.
-
-### Keras → TF.js Conversion
-Demonstrates the full `tensorflowjs_converter` pipeline: train a model in Python, export it, and load it client-side with `tf.loadLayersModel()`.
-
-### Fashion MNIST Classifier
-10-class image classifier (t-shirts, shoes, bags, etc.) deployed as a static HTML page with embedded test images for instant demo.
-
-### Rock Paper Scissors (Webcam)
-Real-time gesture recognition using the device webcam. Captures frames, runs inference client-side, and updates the game state live — no server required.
-
----
-
-## Getting Started
-
-Open any `.html` file directly in a browser — no build step or server needed, all inference is client-side.
-
-For the Python training side:
+The page needs a local web server. That is a program on your computer that sends
+files to your browser.
 
 ```bash
-git clone https://github.com/Rifqidits/tf-data-deployment.git
-cd tf-data-deployment
-pip install -r requirements.txt
+cd breast-cancer-classification
+python3 -m http.server
 ```
 
-To convert a Keras model to TF.js format:
+Then open `http://localhost:8000/breast_cancer_classification.html`. The page is
+empty. Progress shows in the browser console. Model files download when training
+ends.
 
-```bash
-tensorflowjs_converter --input_format keras my_model.h5 output_dir/
-```
+## Model files
 
----
+`my_model.json` and `my_model.weights.bin` in each demo folder hold a model
+saved after training.
 
-## License
+[convert-pymodel-to-js](convert-pymodel-to-js/) holds a model built in Python
+and converted for TensorFlow.js. It takes a color image of 150 by 150 pixels
+and gives one value. No page in this repo uses it.
 
-MIT License — see [LICENSE](LICENSE) for details.
+## Credit and license
+
+Course material belongs to its original authors. Some files carry Google or
+TensorFlow copyright notices. Some folders have a `License.txt` file with the
+Apache 2.0 license. See [LICENSE](LICENSE).
