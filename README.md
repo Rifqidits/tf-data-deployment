@@ -1,7 +1,7 @@
 # tf-data-deployment
 
-Browser demos from Bangkit Academy, done on Coursera. They use TensorFlow.js, a
-JavaScript library that runs machine learning models in a web page.
+Browser demos, done on Coursera. They use TensorFlow.js, a JavaScript library
+that runs machine learning models in a web page.
 
 ## Status
 
