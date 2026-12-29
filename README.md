@@ -5,8 +5,8 @@ JavaScript library that runs machine learning models in a web page.
 
 ## Status
 
-Two demos do not run as they are. Each of those pages loads a file name that is
-not in this repo. The other demo has not been tested.
+The pages load the right script files. The clothing demo was tried in two
+browsers and training did not finish. The other demos have not been tested.
 
 ## Demos
 
@@ -15,15 +15,8 @@ Each demo trains its model in the browser.
 | Folder | What it does | State |
 |---|---|---|
 | [breast-cancer-classification](breast-cancer-classification/) | Learns from two data tables to tell whether a tumor is cancer. | Not tested |
-| [fashion-mnist-classifier](fashion-mnist-classifier/) | Learns pictures of clothing. You draw a shape and it names the item. | Does not run |
-| [rock-paper-scissors](rock-paper-scissors/) | Learns five hand signs from your webcam: rock, paper, scissors, lizard, Spock. | Does not run |
-
-### Why two demos do not run
-
-| Page | File it loads | File in this repo |
-|---|---|---|
-| `fashion-mnist.html` | `C1_W2_Assignment.js` | `fashion_mnist_classifier.js` |
-| `rpsls.html` | `C1_W4_Assignment.js` | `rock_paper_scissors.js` |
+| [fashion-mnist-classifier](fashion-mnist-classifier/) | Learns pictures of clothing. You draw a shape and it names the item. | Training does not finish |
+| [rock-paper-scissors](rock-paper-scissors/) | Learns five hand signs from your webcam: rock, paper, scissors, lizard, Spock. | Not tested |
 
 ## Open the tumor demo
 
@@ -32,7 +25,7 @@ files to your browser.
 
 ```bash
 cd breast-cancer-classification
-python3 -m http.server
+python3 -m http.server --bind 127.0.0.1
 ```
 
 Then open `http://localhost:8000/breast_cancer_classification.html`. The page is
